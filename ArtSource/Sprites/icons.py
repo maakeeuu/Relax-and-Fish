@@ -197,14 +197,18 @@ def icon(n):
         if n==6:
             stamp(15,1,"..y.. ..w.. ywwwy ..w.. ..y..")
             stamp(2,15,".w. ywy .w.")
-    elif 7<=n<=11:
+    elif 7<=n<=11 or 28<=n<=30:
+        vial=n-7 if n<12 else n-23
         dye=palette("#bGroysfdw","25203c 443153 715074 9b624e eeb968 f9edbe "+[
             "268068 45d492 98f2bd",
-            "4a4b99 617de4 87daf8",
             "863a4a e04d57 ff9973",
+            "693444 a55942 e2a95b",
             "a15d37 e19030 ffe162",
-            "743998 b864d1 ffaefa"
-        ][n-7]+" fffff6")
+            "743998 b864d1 ffaefa",
+            "742258 b92255 ff6054",
+            "493689 435edd 61d3ff",
+            "9b3c70 eb62a1 ffb1e7"
+        ][vial]+" fffff6")
         brush(im,dye,4,1,"""
         ......#####
         .....#royor#
@@ -233,66 +237,57 @@ def icon(n):
             "w..ww. wwwwGG w..wwG .w..ww .wwwww .w..wG",
             "..ww.. .wGGw. ..ww.. w.ww.w wwGGww .wwww.",
             ".wwww. wGwGGw wGwwGw wGGwGw .wwww.",
-            "...www ..wwwG .wwGw. .wGwG. wwGG.. wG...."
+            "...www ..wwwG .wwGw. .wGwG. wwGG.. wG....",
+            "..ww.. .ww... .wG... .wwG.w ..wwwG",
+            ".....w ...ww. ..wwG. wwww.. GwwG.. wGwG..",
+            "w..ww. wwwwG. .wGw.. wwGwG. .G..GG"
         ]
-        brush(im,dye,10,13,sigils[n-7])
+        brush(im,dye,10,13,sigils[vial])
+        if n>=28:
+            stamp(7,4,"#yoyyoyoy# #orrrrroo#")
+            stamp(6,7,".o. .y. oyo .o.")
+            stamp(15,7,".o. owy .o.")
+            stamp(4,17,"..yoy. #oyyoyoyyoyoyoy# .#rrrrreeerrrr#")
     elif n==12:
-        stamp(3,3,"""
-        ...........####
-        ..........#fsff#
-        .........#sfssfk#
-        .........#fkbbfk#
-        .....###.#fk##sk#
-        ....#ffs##ksfksk#
-        ...#fsksf#bkssk#
-        ..#ffs#ksfkbbk#
-        ..#sk#.#skk###
-        ..#sk#..###
-        ..#sfk###
-        ...#ssfsf#
-        ....#kssf#
-        .....##k#
-        .......#""")
+        for x,y in [(8,2),(14,10),(3,11)]:
+            stamp(x,y,"...#### ..#wyoe# .#wyooe# #wyyeea# #yeeear# #eeaar# .#rrr# ..###")
     elif n==13:
-        stamp(2,2,"""
-        ..........##
-        .....###.#wT#
-        ....#dwd##Td#
-        ....#wdgd#dd#
-        ....#TdgdTdg#..##
-        .....#Tdgdg#..#wG#
-        ....###TdgG###TdG#
-        ..##AttgVgTgdTdg#
-        .#xAAttxgVggggG#
-        #xxA#AtxgVG###G#
-        #AxxAxtgVG#...#
-        .#AAxtgVG#
-        ..##xgVGdg#
-        ....#gVGdTd#
-        ....#gVG#dT#
-        .....#VG#dT#
-        ......##.##
+        stamp(2,3,"""
+        ........#x#.##..
+        ....##.#xx##yx#..
+        ....#x##Ax#yxA#..##
+        ...#yxA#AxyyAA###x#
+        ..#xAxxxyxxxA#yxAA#
+        ..#AxAxyxAxxAAxAt#
+        ..#AAxAxtAAAxAtA#
+        ..#tAxAAtAtttAt##
+        .#tAAtgtgtttttgg#
+        .#ottggygtyyoggo#
+        #Atteeooyoogtttt#
+        #ttAAtggggtAxAtgt#
+        #gxAtAxyxxAtAttg#
+        .#ttggtAAtggggg#
+        ..###..###.####
         """)
     elif n==14:
         stamp(2,3,"""
-        ............##...
-        .........###yy#
-        ........#oywwye#
-        .......#oywoeo#
-        ......#oywwee#
-        ....##oywreee#
-        ...#ooywrsae#
-        ..#oyywrssre#
-        .#oyywrsfre#
-        #oyywrsfre#
-        #eywrsfrr#
-        #oywrfre#
-        .#eyroe#
-        ..#aroa#
-        ...#ea#
-        ....##
+        .......######...
+        ...w..#rreree#....d
+        ..www.#aooeea#..
+        ...w..#rreeea#..
+        ......#dddddd#
+        ......#dwwwwG#
+        ....##dw....dG##..
+        ...#dww.G..gdGG#...
+        ..#dwwgwwdggggGG#
+        .#dwwddgggTgGGGGG#
+        .#dwdgGgGGgGGGGVG#
+        .#dwgGGGGGGGGVgVG#
+        .#dGgGGVGVgVVGVVG#
+        ..#ddgggVVVVVVGG#
+        ...#GGGGGGGGGGG#
+        ....###########
         """)
-        stamp(12,13,"## #G# .#T### ..#TTG# ...###")
     elif n==16:
         line('#',(4,20),(11,9),(16,4),(22,2))
         line('#',(2,20),(10,8),(15,3),(22,1))
@@ -466,4 +461,4 @@ def icon(n):
     return im
 
 if __name__=="__main__":
-    sheet("icons",[icon(i) for i in range(28)],28)
+    sheet("icons",[icon(i) for i in range(31)],31)

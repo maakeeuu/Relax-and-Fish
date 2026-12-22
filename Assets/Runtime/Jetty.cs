@@ -9,7 +9,8 @@ using Random=UnityEngine.Random;
 
 namespace Relax
 {
-    enum Phase { Walk, Charge, Flight, Down, Rise, Reel, Return }
+    enum Phase { Walk=0, Charge=1, Flight=2, Down=3, Rise=4, Reel=5, Return=6 }
+    [Serializable]
     sealed class Swimmer
     {
         public Catch loot;
@@ -28,7 +29,7 @@ namespace Relax
         Stats pole;
         Phase phase;
         float age, anim, phaseAge, face=1, walk, cam, top, hx, hy, aim, depth, range, waterX, velocity;
-        float load, reel, noticeTime, splash, afterSave, mouseIdle;
+        float load, reel, noticeTime, splash, afterSave, mouseIdle, returnX;
         int fishCount;
         bool fast, auto, walking;
         Vector3 lastMouse;
@@ -60,6 +61,7 @@ namespace Relax
             p.options.Apply(!check);
             if(check){Application.runInBackground=true;Random.InitState(761);}
             cam=CameraHome;
+            RestoreCast();
             InitView();
             InitAudio();
             if(journal.notice!="")Say(journal.notice);
@@ -67,22 +69,27 @@ namespace Relax
         }
         void OnApplicationQuit(){Save();}
         void OnApplicationFocus(bool focus){if(!focus&&game!=null&&!check) Save();}
-        void Save(){
+        bool Save(){
             afterSave=0;
-            if(game!=null&&!journal.Write(p))Say(journal.notice);
+            if(game==null)return false;
+            p.pending=CaptureCast();
+            if(journal.Write(p))return true;
+            Say(journal.notice);
+            return false;
         }
         void Say(string s){notice=s;noticeTime=3.6f;}
         void Change(Phase next){phase=next;phaseAge=0;}
         void Update()
         {
             float dt=Min(Time.unscaledDeltaTime,.075f);
-            age+=dt;
             noticeTime-=dt;
             if(!p.options.quiet)anim+=dt;
+            bool wasOpen=page!=Page.None;
             HandleMenu();
-            if(page!=Page.None)return;
+            if(wasOpen||page!=Page.None)return;
+            age+=dt;
             afterSave+=dt;
-            if(afterSave>30 && phase==Phase.Walk)Save();
+            if(afterSave>30)Save();
             game.Tick(dt);
             phaseAge+=dt;
             splash=Max(0,splash-dt);
@@ -118,7 +125,7 @@ namespace Relax
                     bool back=phase==Phase.Return;
                     float t=Clamp01(phaseAge/(.76f+range*.004f));
                     float progress=SmoothStep(0,1,back?1-t:t);
-                    hx=Lerp(X+31,waterX,progress);
+                    hx=Lerp(X+31,back?returnX:waterX,progress);
                     hy=Lerp(138,Sea,progress)-74*Sin(progress*PI);
                     cam=Lerp(CameraHome,waterX-240,progress);
                     if(t>=1){
@@ -135,7 +142,7 @@ namespace Relax
                 case Phase.Reel:
                     float difficulty=(fishCount/(float)pole.slots+load/pole.kg)*.5f;
                     if(tap||auto||p.options.assisted&&held) {
-                        float add=(auto||p.options.assisted&&held)?dt*.42f:.157f;
+                        float add=auto?dt*.42f:p.options.assisted&&held?dt*.56f:.157f;
                         reel+=add*(1.12f+pole.ease-.32f*difficulty);
                         if(tap)Sound(4);
                     }
@@ -158,7 +165,7 @@ namespace Relax
             pole=game.BeginCast();
             depth=pole.depth*force;
             range=pole.range*force;
-            waterX=X+Max(216,range*12);
+            waterX=X+range*18;
             velocity=52+Sqrt(depth)*7;
             keep.Clear();school.Clear();load=0;fishCount=0;fast=false;reel=0;
             int n=Clamp(RoundToInt(19+depth*.46f),24,52);
@@ -210,11 +217,12 @@ namespace Relax
                     load+=s.loot.kg;fishCount++;
                 }
                 keep.Add(s.loot);s.taken=true;
+                Highlight(s.loot);
                 Sound(3);
                 if(fishCount>=pole.slots||load+.05f>=pole.kg||keep.Count>=pole.slots+3)fast=true;
             }
             if(!down && hy<=Sea){
-                top=0;hx=waterX;hy=Sea;splash=.45f;
+                top=0;returnX=hx;hy=Sea;splash=.45f;
                 Change(fishCount>0?Phase.Reel:Phase.Return);
             }
         }
@@ -233,8 +241,10 @@ namespace Relax
         void Finish()
         {
             string result=game.Land(keep);
+            recent.Clear();
+            recent.AddRange(keep);
             Change(Phase.Walk);
-            Sound(5);Say(result);
+            Sound(5);ShowLanding(result);
             school.Clear();keep.Clear();Save();
         }
     }

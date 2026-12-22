@@ -22,6 +22,13 @@ namespace Relax
             return cast;
         }
 
+        // The entire school and all loot were rolled before the hook left the pier.
+        internal void ResumeCast(Stats frozen)
+        {
+            cast = frozen;
+            active = true;
+        }
+
         public Catch Spawn(float depth, float range, bool loot = false)
         {
             if (!active) throw new InvalidOperationException("Call BeginCast before spawning.");
@@ -98,6 +105,8 @@ namespace Relax
             return new Catch { item = LootItems[k], origin = p.world };
         }
 
+        public int LastXp { get; private set; }
+        public int LastRod { get; private set; } = -1;
         public string Land(List<Catch> caught)
         {
             if (!active) return "";
@@ -119,7 +128,10 @@ namespace Relax
                 count++;
                 p.fish.Add(f);
                 p.album[f.species]++;
-                p.record[f.species] = Math.Max(p.record[f.species], f.kg);
+                if(f.kg>p.record[f.species] || f.kg==p.record[f.species] && f.mutation+1>p.recordDye[f.species]){
+                    p.record[f.species]=f.kg;
+                    p.recordDye[f.species]=f.mutation+1;
+                }
                 if (f.mutation >= 0) p.mutations++;
                 if (data.eventId >= 0)
                 {
@@ -136,6 +148,8 @@ namespace Relax
             if (p.bag[0] > 0) p.dryCasts = 0;
             else if (!cast.noLoot) p.dryCasts = Math.Min(TicketPity, p.dryCasts + 1);
 
+            LastXp = xp;
+            LastRod = rod;
             int oldLevel = p.level;
             p.xp += xp;
             while (p.xp >= XpNeed)

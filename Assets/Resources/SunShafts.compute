@@ -1,0 +1,32 @@
+#pragma kernel TraceSun
+#pragma only_renderers d3d11
+#pragma require inlineraytracing
+#include "UnityRayQuery.cginc"
+
+RaytracingAccelerationStructure _Shoal;
+RWTexture2D<float> _Light;
+float _Wave;
+int _Samples;
+
+[numthreads(8, 8, 1)]
+void TraceSun(uint3 p:SV_DispatchThreadID)
+{
+    if(p.x>=480 || p.y>=270)return;
+    const uint flags=RAY_FLAG_ACCEPT_FIRST_HIT_AND_END_SEARCH | RAY_FLAG_FORCE_OPAQUE;
+    float visible=0;
+    [loop]
+    for(int i=0;i<_Samples;i++){
+        RayDesc ray;
+        ray.Origin=float3(float2(p.xy)+.5,0);
+        float span=2.0*i/(_Samples-1)-1;
+        float angle=.26+.084*span+.03*sin(p.x*.052+_Wave);
+        ray.Direction=normalize(float3(angle,-1,.024*span));
+        ray.TMin=.1;
+        ray.TMax=570.0;
+        UnityRayQuery<flags> q;
+        q.TraceRayInline(_Shoal,flags,0xff,ray);
+        q.Proceed();
+        visible+=q.CommittedStatus()==COMMITTED_TRIANGLE_HIT ? .19 : 1;
+    }
+    _Light[p.xy]=visible/_Samples;
+}

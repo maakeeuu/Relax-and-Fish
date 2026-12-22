@@ -17,6 +17,8 @@ namespace Relax
         public bool[] achieved;
         public int[] album;
         public float[] record;
+        // Zero covers records caught before mutation history was saved.
+        public int[] recordDye;
         public List<Catch> fish = new List<Catch>();
     }
 
@@ -37,6 +39,7 @@ namespace Relax
         public bool IsFish => species >= 0;
     }
 
+    [Serializable]
     public struct Stats
     {
         public float range, depth, kg, luck, ease, sale, xp;

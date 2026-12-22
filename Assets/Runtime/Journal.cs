@@ -10,7 +10,7 @@ namespace Relax
     public sealed class Options
     {
         public int size=1, fps=2, volume=6;
-        public bool fullscreen, rays, quiet, assisted, contrast, guide=true, large;
+        public bool fullscreen, rays, experimental, quiet, assisted, contrast, guide=true, large;
         public static readonly int[] Width={960,1280,1600,1920,2560,3840};
         public static readonly int[] Limit={30,45,60,90,120,144,240,-1};
         public void Apply(bool resolution)
@@ -28,12 +28,13 @@ namespace Relax
     {
         public float playerX=779;
         public Options options=new Options();
+        [SerializeField] internal CastSnapshot pending;
     }
 
     public sealed class Journal
     {
         [Serializable] sealed class Record { public int version; public string data, check; }
-        const int Version=1;
+        const int Version=2;
         public string notice="";
         public bool readOnly;
         readonly string file;
@@ -55,9 +56,11 @@ namespace Relax
                         notice="Сохранение из новой версии. Запись отключена.";
                         return new Profile();
                     }
-                    if(r.version!=Version||Check(r.data)!=r.check)throw new InvalidDataException();
+                    if(r.version<1||Check(r.data)!=r.check)throw new InvalidDataException();
                     var p=new Profile();
                     JsonUtility.FromJsonOverwrite(r.data,p);
+                    if(r.version==1)p.pending=default;
+                    if(!p.pending.Valid())throw new InvalidDataException("Invalid fishing checkpoint");
                     p.playerX=Mathf.Clamp(p.playerX,38,966);
                     if(p.options==null)p.options=new Options();
                     if(path!=file){

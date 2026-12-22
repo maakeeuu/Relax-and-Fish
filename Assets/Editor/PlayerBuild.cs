@@ -32,7 +32,7 @@ public static class PlayerBuild
     {
         PlayerSettings.companyName="WillowJetty";
         PlayerSettings.productName="Relax and Fish";
-        PlayerSettings.bundleVersion="1.0.0";
+        PlayerSettings.bundleVersion="1.1.0";
         PlayerSettings.colorSpace=ColorSpace.Linear;
         PlayerSettings.fullScreenMode=FullScreenMode.Windowed;
         PlayerSettings.defaultScreenWidth=1280;
@@ -40,6 +40,8 @@ public static class PlayerBuild
         PlayerSettings.resizableWindow=true;
         PlayerSettings.runInBackground=false;
         PlayerSettings.SplashScreen.show=false;
+        var icon=AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Resources/Sprites/app.png");
+        if(icon)PlayerSettings.SetIcons(NamedBuildTarget.Unknown,new[]{icon},IconKind.Any);
         PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.StandaloneWindows64,false);
         PlayerSettings.SetGraphicsAPIs(BuildTarget.StandaloneWindows64,new[]{GraphicsDeviceType.Direct3D12,GraphicsDeviceType.Direct3D11});
         PlayerSettings.SetScriptingBackend(NamedBuildTarget.Standalone, ScriptingImplementation.Mono2x);

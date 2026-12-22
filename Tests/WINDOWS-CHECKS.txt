@@ -1,0 +1,116 @@
+OK   hit Market / Оставить в садке
+OK   protected
+OK   hit Market / Снять отметку
+OK   released
+OK   hit Market / Продать всё за 1181
+OK   hit Settings / RTX    Вкл
+OK   hit Settings / Экспериментальная графика    Вкл
+OK   lighting disabled
+OK   hit Settings / Экспериментальная графика    Выкл
+OK   hit Settings / RTX    Выкл
+OK   hit Settings / Меньше движения    Выкл
+OK   animation paused
+OK   hit Settings / Меньше движения    Вкл
+OK   hit Settings / Контраст крючка и шкал    Выкл
+OK   hit Settings / Помощь при ловле    Выкл
+OK   hit Settings / Крупный текст    Выкл
+OK   hit Settings / Звук    60%
+OK   hit Settings / Подсказки    Вкл
+OK   hit Settings / Лимит кадров    60
+OK   saved settings
+OK   hit Settings / Разрешение    1280 × 720
+OK   window 1600x900
+OK   hit Settings / Полный экран    Выкл
+OK   borderless
+OK   hit Settings / Полный экран    Вкл
+OK   windowed
+OK   hit Settings / Подсказки    Выкл
+OK   hit Settings / Сумка
+OK   hit Bag / Клеверный чай   ×1
+OK   hit Bag / Выпить
+OK   potion
+OK   hit Bag / Садок   0
+OK   creel
+OK   hit Bag / В сумку
+OK   hit Bag / Снасти
+OK   hit Gear / Атлас рыб
+OK   hit Diary / Следующий мир
+OK   hit Diary / Предыдущий мир
+OK   hit Diary / Далее
+OK   hit Diary / Назад
+OK   atlas navigation
+OK   hit Diary / Награды
+OK   hit Goals / Подсказки
+OK   hit Guide / Под водой
+OK   guide
+OK   hit Guide / Настройки
+OK   hit Settings / Продолжить
+OK   back to shore
+OK   hit Bait / Купить 3 шт. за 9
+OK   hit Bait / Насадить
+OK   three bait
+OK   hit Bait / Снять
+OK   hit Rods / Тальник
+OK   hit Rods / Купить за 395
+OK   hit Rods / Вес +10%   47
+OK   hit Rods / Дальность +10%   47
+OK   hit Rods / Глубина +10%   47
+OK   rod and upgrades
+OK   hit Market / Купить товары
+OK   hit Wares / Купить за 480
+OK   hit Wares / Плотвичка
+OK   hit Wares / Купить за 20
+OK   hit Wares / К продаже рыбы
+OK   wares
+OK   hit Market / Продать за 10
+OK   single sale focus
+OK   tier 0
+OK   tier 1
+OK   tier 2
+OK   tier 3
+OK   tier 4
+OK   tier 5
+OK   tier 6
+OK   tier 7
+OK   tier 8
+OK   tier 9
+OK   tier 10
+OK   tier 11
+OK   tier 12
+OK   tier 13
+OK   tier 14
+OK   hit Mutation / Свиток  22%   ×1
+OK   hit Mutation / Великий  100%   ×1
+OK   greater mutation
+OK   hit Travel / Переехать
+OK   world 2
+OK   hit Enchant / Улучшенный    ×1
+OK   double enchantment
+OK   hit Enchant / Камень    ×1
+OK   hit Travel / Переехать
+OK   world 3
+OK   hit Travel / Переехать
+OK   world 4
+OK   hit Rods / Автолов   6500
+OK   autofishing
+OK   hit Travel / Переехать
+OK   world 5
+OK   hit Travel / Переехать
+OK   world 6
+OK   hit Travel / Переехать
+OK   world 7
+OK   hit Travel / Переехать
+OK   world 8
+OK   hit Travel / Переехать
+OK   world 9
+OK   hit Travel / Переехать
+OK   world 10
+OK   automatic cast in final world
+OK   hit Travel / Новый круг
+OK   hit Reborn / Остаться
+OK   cancel rebirth
+OK   hit Travel / Новый круг
+OK   hit Reborn / Начать новый круг
+OK   rebirth
+OK   restore backup
+OK   save and exit

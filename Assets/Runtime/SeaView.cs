@@ -29,7 +29,8 @@ namespace Relax
         }
         Material sea;
         Texture2D canvas;
-        Sheet hero,icons,fish;
+        Sheet hero,icons,fish,rods;
+        Texture2D pointer;
         Color32[] dots=new Color32[480*270];
         int loaded=-1;
         static readonly string[] layers={"sky","far","near","lit","reef"};
@@ -54,6 +55,8 @@ namespace Relax
             canvas=new Texture2D(480,270,TextureFormat.RGBA32,false){filterMode=FilterMode.Point};
             sea.SetTexture("_cast",canvas);
             hero=new Sheet("hero",40,40);icons=new Sheet("icons",24,24);fish=new Sheet("fish",48,32);
+            rods=new Sheet("rods",64,48);
+            pointer=Resources.Load<Texture2D>("Sprites/pointer");
         }
         void Dot(int x,int y,Color32 c){
             if((uint)x<480&&(uint)y<270)dots[x+(269-y)*480]=c;
@@ -94,6 +97,21 @@ namespace Relax
         void DrawCatch(Catch c,float x,float y,float scale,bool left,float opacity){
             if(!c.IsFish){Stamp(icons,Book.Items[c.item].icon,0,x,y,scale,false,-1,opacity);return;}
             var spec=Book.Fish[c.species];
+            if(wet&&spec.rarity>=3&&scale>.57f&&y>-24&&y<294){
+                int count=2+spec.rarity/2;
+                for(int i=0;i<count;i++){
+                    float seed=c.species*.28f+i*2.39f, t=Repeat(anim*.42f+seed,1);
+                    float xx=x+scale*(Cos(seed)*18+(left?1:-1)*t*8);
+                    float yy=y-scale*(3+t*14+Sin(seed)*6);
+                    Color32 halo=Tone(spec.rarity,anim,t,false);
+                    halo.a=(byte)(Sin(t*PI)*opacity*208);
+                    int u=RoundToInt(xx),v=RoundToInt(yy);
+                    Dot(u,v,halo);
+                    if(spec.rarity>=7&&t>.4f&&t<.62f){
+                        Dot(u+1,v,halo);Dot(u-1,v,halo);Dot(u,v+1,halo);Dot(u,v-1,halo);
+                    }
+                }
+            }
             Stamp(fish,spec.col,spec.row,x,y,scale,left,c.mutation,opacity,true);
             if(c.mutation>=0){
                 for(int i=0;i<5;i++){
@@ -129,11 +147,23 @@ namespace Relax
             var stringColor=RGB(0xfff4db,194);
             if(wet)Line(xx-10,-1,xx,yy,stringColor);
             else Line(rx,ry,xx,yy,stringColor);
-            for(int i=0;i<keep.Count;i++)DrawCatch(keep[i],xx+(i%2==0?12:-12),yy+6-i*5,.57f,i%2==1,1);
+            for(int i=0;i<keep.Count;i++){
+                int side=i%2==0?1:-1;
+                float swing=p.options.quiet?0:Sin(anim*3+i)*1.5f;
+                float offset=Min(16,Max(7,96f/Max(1,keep.Count)));
+                DrawCatch(keep[i],xx+side*(14+swing),yy+7-(i/2)*offset,.57f,side==1,1);
+            }
+            if(wet&&p.options.contrast){
+                for(int d=0;d<120;d++){
+                    float theta=d*PI/60;
+                    for(int j=14;j<=17;j++)
+                        Dot(RoundToInt(xx+j*Cos(theta)),RoundToInt(yy+j*Sin(theta)),j==14||j==17?ink:gold);
+                }
+            }
             Stamp(icons,15,0,xx,yy,wet?1.1f:.67f);
             if(splash>0)for(int i=0;i<12;i++){
                 float s=1-splash/.6f;
-                Dot((int)(waterX-cam+(i-6)*s*8),(int)(Sea-top-Sin(s*PI)*(6+i%4*3)),RGB(0xc3faf6));
+                Dot((int)((wet?waterX:returnX)-cam+(i-6)*s*8),(int)(Sea-top-Sin(s*PI)*(6+i%4*3)),RGB(0xc3faf6));
             }
         }
         Color water;
@@ -163,7 +193,11 @@ namespace Relax
             canvas.Apply(false);
             sea.SetVector("_View",new Vector4(Round(cam),top,Screen.width,Screen.height));
             sea.SetVector("_Cycle",new Vector4(p.clock,anim,wet?1:0,game.Event));
-            sea.SetVector("_Ocean",new Vector4(water.r,water.g,water.b,0));
+            sea.SetFloat("_Zone",p.world);
+            sea.SetFloat("_Deluxe",p.options.experimental?1:0);
+            sea.SetFloat("_Calm",p.options.quiet?1:0);
+            sea.SetVector("_Hook",new Vector4(waterX-cam,returnX-cam,splash,wet?1:0));
+            sea.SetVector("_Ocean",new Vector4(water.r,water.g,water.b,LightPass()?1:0));
         }
     }
 }

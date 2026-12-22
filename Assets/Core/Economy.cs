@@ -50,6 +50,7 @@ namespace Relax
             p.achieved = Grow(p.achieved, Goals.Length);
             p.album = Grow(p.album, Fish.Length);
             p.record = Grow(p.record, Fish.Length);
+            p.recordDye = Grow(p.recordDye, Fish.Length);
             for (int i = 0; i < Rods.Length; i++)
             {
                 RodState r = p.rods[i] ?? (p.rods[i] = new RodState());
