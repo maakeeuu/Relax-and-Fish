@@ -1,0 +1,15 @@
+/[Ll]ibrary/
+/[Tt]emp/
+/Obj/
+/[Bb]uilds/
+/UserSettings/
+/Logs/
+/.vs/
+**/bin/
+**/obj/
+*.csproj.user
+/*.csproj
+*.sln*
+__pycache__/
+*.tmp
+*.log
