@@ -127,11 +127,11 @@ def mills(x,y,walls,roof,base,light):
     for k in range(4):
         t=k*pi/2+.63
         def rot(i,j):return (x-2+round(i*cos(t)-j*sin(t)),y-37+round(i*sin(t)+j*cos(t)))
-        draw(roof,*rot(0,0),*rot(30,0))
-        patch(walls,*rot(9,1),*rot(27,1),*rot(27,5),*rot(9,5))
-        draw(light,*rot(9,5),*rot(27,5),*rot(27,1))
-        for i in range(9,28,4):draw(base,*rot(i,1),*rot(i,5))
-    dot(x-2,y-37,3,3,base);spot(x-1,y-38,light)
+        patch(walls,*rot(5,1),*rot(27,1),*rot(27,5),*rot(5,5))
+        draw(light,*rot(5,5),*rot(27,5),*rot(27,1))
+        for i in range(5,28,4):draw(base,*rot(i,1),*rot(i,5))
+        draw(mix('32233d',roof,.52),*rot(0,0),*rot(30,0))
+    dot(x-2,y-37,3,3,'554057');dot(x-2,y-37,1,1,walls);spot(x-1,y-38,light)
 def hamlet(x,y,p):
     a,b,d,e=p
     w=r(3,7);h=r(6,11)

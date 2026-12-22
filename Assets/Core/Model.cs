@@ -7,7 +7,7 @@ namespace Relax
     public partial class Profile
     {
         public int world, unlocked, rod, rebirths, level = 1, xp, bait = -1;
-        public long coins = 35, earned;
+        public long coins = Book.InitialCoins, earned;
         public int casts, caught, mutations, eventFish, enchanted, dryCasts, day;
         public float clock;
         public bool autoOwned;
@@ -48,7 +48,7 @@ namespace Relax
     {
         public string name, description;
         public float min, max;
-        public int rarity, row, col;
+        public int rarity, row, col, eventId = -1;
     }
 
     public sealed class Rod
@@ -62,6 +62,7 @@ namespace Relax
     {
         public string name, description;
         public int icon, rarity, minutes, price, world;
+        public float luck, sale, xp, kg, slots;
     }
 
     public sealed class Charm
@@ -69,7 +70,7 @@ namespace Relax
         public string name, description;
         public int rarity;
         public float luck, sale, xp, kg, slots;
-        public bool noLoot, locked;
+        public bool noLoot, locked, exclusive;
     }
 
     public sealed class Goal

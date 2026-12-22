@@ -33,6 +33,73 @@ def shelf(x,y,w,bg,shadow,rim,highlight):
         box(x+i,v,r(3,8),1,rim)
         spot(x+i+r(1,4),v+1,highlight)
         if r(1,4)==1:box(x+i,v+r(2,5),r(1,4),1,rim)
+def submerged(x,y,right):
+    a,b,h,p,t,u,v=reef
+    dark=(*a,170);stone=(*b,184);rim=(*h,178);glint=(*t,162);warm=(*v,166)
+    if world==1:
+        # Half-buried anchor and chain.
+        draw(dark,x+7,y-42,x+8,y-10)
+        draw(rim,x+8,y-42,x+9,y-10)
+        draw(stone,x-3,y-17,x+8,y-10,x+20,y-16)
+        draw(rim,x-3,y-18,x+8,y-11,x+20,y-17)
+        box(x-1,y-31,18,3,dark)
+        box(x,y-31,16,1,rim)
+        dot(x+7,y-40,4,4,dark)
+        dot(x+7,y-40,2,2,rim)
+        for i in range(7):
+            d.ellipse((x-i*3+5,y-46-i*2,x-i*3+8,y-41-i*2),outline=stone)
+        for q in [-3,20]:
+            patch(stone,x+q,y-22,x+q-4,y-15,x+q+4,y-15)
+    if world==2:
+        for i in range(-4,28,5):
+            q=y-r(13,49)
+            box(x+i,q,2,y-q,stone)
+            for j in range(q,y,7):
+                patch(rim,x+i,j,x+i+4,j-4,x+i+2,j+3)
+                patch(rim,x+i,j,x+i-5,j-3,x+i-2,j+2)
+            spot(x+i,q,glint)
+    if world==3:
+        torii(x+6,y-2,stone)
+        draw(rim,x-11,y-32,x-5,y-30,x+21,y-30,x+24,y-32)
+        for j in [x-7,x+19]:
+            box(j,y-27,1,7,rim)
+            dot(j,y-18,2,3,(*u,161))
+            box(j,y-19,1,3,warm)
+    if world in [4,8]:
+        for i in [-5,18,5]:
+            q=x+i;k=y-r(20,53)
+            patch(stone,q-7,y,q-4,k+4,q,k,q+6,k+7,q+7,y)
+            patch(rim,q+6,y,q+1,k,q+6,k+7)
+            draw(glint,q-4,k+4,q,k,q+6,k+7)
+            if world==8:draw(glint,q,k+15,q+6,k+9)
+    if world==5:
+        for i in [-8,10]:
+            q=x+i;z=y-r(25,36)
+            box(q,z,8,y-z,stone);box(q+5,z,2,y-z,rim)
+            box(q-3,z-3,14,5,stone)
+            box(q-3,z-4,14,1,rim)
+            for j in range(3):box(q+2*j,z,1,y-z,dark)
+    if world==6:
+        for i in [-8,12,2]:
+            q=x+i;z=y-r(15,35)
+            box(q,z,3,y-z,stone)
+            dot(q,z,8,7,rim);dot(q,z,6,5,stone);dot(q,z,3,3,(*u,133))
+            draw(glint,q-10,z+3,q+10,z-3)
+    if world==7:
+        for i in [-6,13,5]:
+            q=x+i;z=y-r(17,36)
+            box(q,z,2,y-z,stone)
+            for j in range(6):
+                dot(q+round(cos(j*pi/3)*4),z+round(sin(j*pi/3)*4),3,3,(*u,130))
+            dot(q,z,3,3,dark);spot(q,z,warm)
+    if world==9:
+        for z in [8,12,16]:
+            d.arc((x-z+3,y-z-18,x+z+3,y+z-18),0,360,fill=stone,width=2)
+            d.arc((x-z+3,y-z-18,x+z+3,y+z-18),189,320,fill=rim)
+        for j in range(8):
+            u=x+3+round(cos(j*pi/4)*12);v=y-18+round(sin(j*pi/4)*12)
+            dot(u,v,1,1,warm)
+        dot(x+3,y-18,4,4,(*t,109))
 def edge(right):
     side=layer(480,540)
     a,b,h,p,t,u,v=reef
@@ -46,6 +113,7 @@ def edge(right):
     for y in ([115,239,386,479] if right else [145,278,372,481]):
         x=r(3,24)
         for k in range(3):kelp(x+r(3,25),y,r(33,89),r(-5,5),(*h,131),(*t,134))
+        if world and (y in [239,372] or (world in (2,4,8) and y in [115,481])):submerged(x,y,right)
         shelf(x,y,r(16,43),(*b,142),(*a,151),(*h,143),(*p,124))
     for y in ([184,416] if right else [107,332,459]):
         x=r(6,24)

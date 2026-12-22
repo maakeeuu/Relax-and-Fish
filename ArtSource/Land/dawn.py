@@ -10,10 +10,11 @@ def preview():
     for n,lft in [('far',162),('near',540)]:
         if (dst/f'{n}{world}.png').exists():s.alpha_composite(get(n).crop((lft,0,lft+480,270)))
     s=s.crop((0,0,480,184))
-    s.resize((1440,552),Image.Resampling.NEAREST).save(work/'day.png')
+    s.resize((1440,552),Image.Resampling.NEAREST).save(work/('day.png' if world==0 else f'day{world}.png'))
+    s.save(work/f'harbour{world}.png')
     if (dst/f'near{world}.png').exists():
         s=Image.new('RGBA',(1200,184))
         for x in range(0,1200,480):s.alpha_composite(get('sky'),(x,0))
         s.alpha_composite(get('far'))
         s.alpha_composite(get('near'))
-        s.save(work/'shore.png')
+        s.save(work/('shore.png' if world==0 else f'shore{world}.png'))

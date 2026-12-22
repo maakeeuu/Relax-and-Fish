@@ -91,12 +91,7 @@ public static class PlayerBuild
             RenderTexture.active=rt;
             var frame=new Texture2D(480,270,TextureFormat.RGB24,false);
             frame.ReadPixels(new Rect(0,0,480,270),0,0);
-            var px=frame.GetPixels32();
-            for(int y=0;y<135;y++)for(int x=0;x<480;x++){
-                int i=y*480+x,j=(269-y)*480+x;
-                (px[i],px[j])=(px[j],px[i]);
-            }
-            frame.SetPixels32(px);frame.Apply();
+            frame.Apply();
             File.WriteAllBytes("../../work/site"+hour+".png",frame.EncodeToPNG());
             RenderTexture.active=null;RenderTexture.ReleaseTemporary(rt);
         }

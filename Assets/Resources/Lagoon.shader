@@ -93,6 +93,7 @@ float3 dive(float2 p,float z,float night){
 }
 float4 frag(float4 pos:SV_POSITION):SV_Target {
     float2 extent=_View.zw;
+    pos.y=extent.y-pos.y;
     float factor=min(extent.x/480,extent.y/270);
     float2 p=floor((pos.xy-extent*.5)/factor+float2(240,135));
     if(any(p<0)||p.x>=480||p.y>=270)return float4(.008,.015,.022,1);

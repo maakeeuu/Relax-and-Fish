@@ -4,6 +4,7 @@ fire=pal("c85047 ff8b34 ffd269 fff6b5")
 leaves=pal("1d3240 204741 2f6250 518451 96ae58 d2ca6f")
 awning=pal("632e44 a63b40 d8503d f68047 ffb954")
 teal=pal("243249 21485a 206265 2b8181 69b19b")
+willow_wood=(wood,leaves,awning,teal)
 
 def branch(x,y,sz):
     a,b,d,e,h,g=leaves
@@ -79,6 +80,9 @@ def lantern(x,y):
     light(x-2,y-3,5,7)
 def lanternpost(x,y):
     a,b,u,m,t,l=wood
+    if world in [3,5,7,8,9]:
+        pillar(x,y)
+        return
     column(x-2,y-44,5,47);plank(x-6,y-43,23,4)
     for j in range(4):box(x-3,y-11+j*2,7,1,pick([t,u,m]))
     draw(m,x+2,y-33,x+8,y-39)
@@ -153,9 +157,11 @@ def shed(x,y,p):
             box(x+j+i*6,y-40,5,14,fire[0]);box(x+j+i*6,y-39,4,12,fire[2]);light(x+j+i*6,y-38,4,10)
         plank(x+j-1,y-34,14,4)
     column(x-28,y-58,6,58);column(x+23,y-58,6,58)
-    column(x+10,y-88,9,16)
-    for i in range(3):plank(x+9,y-89+i*4,11,4)
-    tiles(x,y-78,24,teal if p==0 else awning)
+    if world<5:
+        column(x+10,y-88,9,28)
+        for i in range(3):plank(x+9,y-89+i*4,11,4)
+    if world==0:tiles(x,y-78,24,teal if p==0 else awning)
+    else:shoproof(x,y-78,24,teal if p==0 else awning)
     draw(b,x-33,y-49,x-33,y-37)
     lantern(x-33,y-35)
     draw(a,x+32,y-49,x+32,y-36)
@@ -179,6 +185,7 @@ def stall(x,y,p):
         box(k,y-44,7,1,col[2] if i%2==0 else m)
     plank(x-23,y-59,48,5)
     box(x-23,y-54,48,3,u)
+    if world:marketroof(x,y-58,23,awning)
     lantern(x-19,y-31)
     counter(x,y,19,p)
 def deck():
@@ -195,6 +202,13 @@ def deck():
         box(x+1,166,10,1,t)
     for x in range(749,964,24):
         plank(x,170,24,5)
+    box(967,164,5,11,a)
+    box(965,170,6,5,a)
+    box(968,165,3,7,u)
+    box(967,164,5,1,l)
+    box(965,170,6,1,t)
+    box(966,171,4,2,b)
+    spot(969,167,l)
     for x in range(759,968,39):
         column(x-3,165,7,23)
         for j in range(3):box(x-4,168+j*2,9,1,pick([t,m,b]))
@@ -216,7 +230,8 @@ def coast():
     for i in range(0,740,5):
         dot(i,157,r(5,13),r(4,14),pick(leaves[:3]))
         grass(i,161,r(5,17))
-    tree(15,159);tree(204,157);tree(414,168);tree(554,161)
+    if world:woodland()
+    else:tree(15,159);tree(204,157);tree(414,168);tree(554,161)
     box(0,162,746,25,b);box(0,166,745,5,m)
     for i in range(0,743,21):
         dot(i,177,16,7,b);dot(i,177,14,5,u)
@@ -255,6 +270,7 @@ def coast():
         y=114+round(5*dx/45+sin(dx/45*pi)*11)
         patch([l,teal[4],awning[3],l][j],629+dx,y-3,636+dx,y-3,633+dx,y+4)
     deck()
+    if world:season()
     for x in range(12,752,21):
         if r(0,1):grass(x,177,r(6,9))
     save('near')
@@ -280,7 +296,8 @@ def station(x,y):
         column(x+i,y-63,7,63)
         for q in range(3):plank(x+i-1,y-6-q*4,9,4)
         box(x+i,y-44,7,4,t)
-    tiles(x,y-88,33,awning)
+    if world:shoproof(x,y-88,33,awning)
+    else:tiles(x,y-88,33,awning)
     for i in [-38,38]:
         draw(b,x+i,y-59,x+i,y-48)
         lantern(x+i,y-42)
